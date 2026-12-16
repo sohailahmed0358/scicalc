@@ -53,8 +53,12 @@ jobs:
           SDK_DIR="$HOME/.buildozer/android/platform/android-sdk"
           mkdir -p "$SDK_DIR"
           SDKMGR=$(find /usr/local/lib/android/sdk/cmdline-tools -name sdkmanager -type f | head -n 1)
-          yes | "$SDKMGR" --sdk_root="$SDK_DIR" --licenses >/dev/null 2>&1 || true
-          yes | "$SDKMGR" --sdk_root="$SDK_DIR" "platform-tools" "platforms;android-36" "build-tools;36.0.0"
+          CMDTOOLS_DIR=$(dirname "$(dirname "$SDKMGR")")
+          rm -rf "$SDK_DIR/tools"
+          cp -r "$CMDTOOLS_DIR" "$SDK_DIR/tools"
+          yes | "$SDK_DIR/tools/bin/sdkmanager" --sdk_root="$SDK_DIR" --licenses >/dev/null 2>&1 || true
+          yes | "$SDK_DIR/tools/bin/sdkmanager" --sdk_root="$SDK_DIR" "platform-tools" "platforms;android-36" "build-tools;36.0.0"
+          "$SDK_DIR/tools/bin/sdkmanager" --sdk_root="$SDK_DIR" --version
 
       - name: Verify project files and configure SDK flags
         run: |
