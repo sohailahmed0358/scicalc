@@ -48,8 +48,8 @@ requirements = python3,kivy
 # Sets custom source for any requirements with recipes
 # requirements.source.kivy = ../../kivy
 
-# (str) Presplash of the application
-#presplash.filename = %(source.dir)s/data/presplash.png
+presplash.filename = %(source.dir)s/icon.png
+android.presplash_color = #0B1120
 
 # (str) Icon of the application
 #icon.filename = %(source.dir)s/data/icon.png
